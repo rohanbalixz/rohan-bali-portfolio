@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     template: '%s · Rohan Bali',
   },
   description:
-    'Rohan Bali, independent researcher (M.S. Data Science, UMass Dartmouth, 2026). Reliable machine learning for Earth observation: when a model\'s measured skill, its explanation of failure, and its uncertainty can be trusted in places and periods it was not trained on.',
+    'Rohan Bali works on reliable machine learning for Earth observation: when a model\'s measured skill, its explanation of failure, and its uncertainty can be trusted in places and periods it was not trained on.',
   keywords: [
     'Rohan Bali',
     'Earth observation',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Rohan Bali',
     description:
-      'Independent researcher. Reliable machine learning for Earth observation: evaluation confounds, identifiability of cross-region explanations, and uncertainty under distribution shift.',
+      'Reliable machine learning for Earth observation: evaluation confounds, identifiability of cross-region explanations, and uncertainty under distribution shift.',
     type: 'website',
     images: [
       {
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Rohan Bali',
     description:
-      'Independent researcher. Reliable machine learning for Earth observation: evaluation confounds, identifiability of cross-region explanations, and uncertainty under distribution shift.',
+      'Reliable machine learning for Earth observation: evaluation confounds, identifiability of cross-region explanations, and uncertainty under distribution shift.',
     images: ['/og.png'],
   },
 };

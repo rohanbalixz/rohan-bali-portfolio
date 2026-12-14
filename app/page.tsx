@@ -155,8 +155,7 @@ export default function Home() {
     <div className="max-w-3xl mx-auto px-5 pt-8">
       <header className="grid sm:grid-cols-[1fr_180px] gap-x-10 gap-y-6 items-start mb-12">
         <div className="order-2 sm:order-1">
-          <h1 className="text-[34px] leading-tight text-ink">Rohan Bali</h1>
-          <p className="mt-1 mb-4 text-muted">{siteMeta.affiliation}</p>
+          <h1 className="mb-4 text-[34px] leading-tight text-ink">Rohan Bali</h1>
           <div className="space-y-3 leading-relaxed">
             <p>
               I study when a model’s measured skill, its explanation of
