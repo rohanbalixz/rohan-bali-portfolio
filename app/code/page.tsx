@@ -3,11 +3,12 @@ import Link from 'next/link';
 import CopyableBibtex from '@/components/CopyableBibtex';
 import { geoaiPaperUrl } from '@/lib/site';
 import { channelCountBibtex, tgisBibtex } from '@/lib/citations';
+import studies from '@/data/studies.json';
 
 export const metadata: Metadata = {
   title: 'Code & data',
   description:
-    'Open code and data for the benchmarks behind the papers, with reproduction instructions and citations.',
+    'Open code and data for the benchmarks behind the papers and for eight short studies, seven of them pre-registered, with reproduction instructions and citations.',
 };
 
 const repos = [
@@ -37,9 +38,10 @@ const repos = [
     title: 'Cross-Region Source-Invariance in Earth Observation',
     href: 'https://github.com/rohanbalixz/Cross-Region-Source-Invariance-in-Earth-Observation',
     body:
-      'The source-by-target transfer matrices, evaluation scripts, holdout definitions, and figure-generation code for the cross-region study spanning twenty world regions and several input representations.',
+      'The source-by-target transfer matrices, evaluation scripts, holdout definitions, and figure-generation code for the cross-region study spanning twenty world regions and several input representations. Ongoing, not yet peer-reviewed.',
     links: [
       { label: 'GitHub', href: 'https://github.com/rohanbalixz/Cross-Region-Source-Invariance-in-Earth-Observation', external: true },
+      { label: 'Summary', href: '/research#ongoing', external: false },
     ],
   },
 ];
@@ -98,6 +100,42 @@ export default function CodePage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="mb-8">
+          <h2 className="section-title">Short studies</h2>
+          <p className="prose-research mb-5">
+            Eight smaller repositories, each testing one claim about a
+            published model, product or benchmark. Each carries its analysis
+            code and the result files behind every number in its README. The
+            seven pre-registered ones also carry the plan, committed before any
+            result existed.
+          </p>
+          <ul className="space-y-3">
+            {studies.map((s) => (
+              <li key={s.id} className="leading-relaxed">
+                <a
+                  href={`https://github.com/rohanbalixz/${s.repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[14px]"
+                >
+                  {s.repo}
+                </a>
+                <span className="text-muted">
+                  {' '}
+                  · {s.title}
+                  {s.title.endsWith('?') ? ' ' : '. '}
+                  <span className="whitespace-nowrap">
+                    {s.prereg ? 'Pre-registered' : 'Measurement study'}.
+                  </span>{' '}
+                </span>
+                <Link href={`/research#study-${s.id}`} className="link-inline">
+                  Summary
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="mb-8">

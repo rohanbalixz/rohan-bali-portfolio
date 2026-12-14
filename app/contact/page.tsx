@@ -17,10 +17,10 @@ export default function ContactPage() {
             Contact
           </h1>
           <p className="leading-relaxed">
-            Email is the best way to reach me. I am applying to PhD programs
-            starting in Fall 2027 and would be glad to hear from potential supervisors and
-            collaborators working on evaluation under distribution shift,
-            uncertainty, or machine learning for Earth observation.
+            Email is the best way to reach me. I would be glad to hear from
+            anyone working on evaluation under distribution shift, uncertainty,
+            or machine learning for Earth observation, whether about a paper,
+            the code or a possible collaboration.
           </p>
         </header>
 

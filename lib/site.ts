@@ -12,5 +12,5 @@ export const siteMeta = {
   role: 'Reliable machine learning for Earth observation.',
   email: 'rohanbaliwork@gmail.com',
   affiliation: 'Independent researcher · M.S. Data Science, UMass Dartmouth (2026)',
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
 };

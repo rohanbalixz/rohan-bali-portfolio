@@ -22,6 +22,23 @@ const news = [
     date: 'Nov 2026',
     body: (
       <>
+        Released{' '}
+        <Link href="/research#studies" className="link-inline">
+          eight short studies
+        </Link>
+        , seven of them pre-registered, on where published Earth-observation
+        models, products and benchmarks can be trusted. Among the results: AI
+        weather ensembles (GenCast, WeatherNext&nbsp;2) run too cold over dry
+        soils they never see; about 9% of vegetated land-months fall outside
+        the support of MetaFlux’s training towers; and a third of Himachal
+        Pradesh lies outside the support of TESSERA’s regional benchmarks.
+      </>
+    ),
+  },
+  {
+    date: 'Nov 2026',
+    body: (
+      <>
         Released the{' '}
         <a
           href="https://github.com/rohanbalixz/Multi-Horizon-Urban-Growth-Prediction#pre-trained-weights"
@@ -149,7 +166,11 @@ export default function Home() {
               cross-region explanations are identifiable at all when covariate
               overlap is thin, and measure how well deep-learning uncertainty
               tracks real error under distribution shift. Each paper ships with
-              its code, data and the result files behind its numbers.
+              its code, data and the result files behind its numbers. More
+              recently I have put the same questions to published models and
+              products, among them AlphaEarth, GenCast and MetaFlux, in{' '}
+              <Link href="/research#studies">eight short studies</Link>, seven
+              of them pre-registered.
             </p>
             <p>
               I finished my M.S. in Data Science at UMass Dartmouth in May
@@ -217,9 +238,9 @@ export default function Home() {
           Contact
         </h2>
         <p className="leading-relaxed">
-          I am applying to PhD programs starting in Fall 2027. If you work on
-          evaluation, generalization, uncertainty, or machine learning for
-          Earth observation, I would be glad to hear from you:{' '}
+          If you work on evaluation, generalization, uncertainty, or machine
+          learning for Earth observation, I would be glad to hear from you,
+          whether about a paper, the code or a possible collaboration:{' '}
           <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
         </p>
       </section>

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { asset } from '@/lib/site';
+import studiesData from '@/data/studies.json';
 
 export const metadata: Metadata = {
   title: 'Research',
   description:
-    'Research agenda in reliable machine learning for Earth observation: evaluation confounds, the identifiability of cross-region explanations, and uncertainty under distribution shift. The questions, what I have found so far, what is open, and the work behind each.',
+    'Research agenda in reliable machine learning for Earth observation: evaluation confounds, the identifiability of cross-region explanations, and uncertainty under distribution shift. The questions, what I have found so far, what is open, the work behind each, and eight short studies of published models, seven of them pre-registered.',
 };
 
 type WorkItem = {
@@ -14,6 +15,29 @@ type WorkItem = {
   href: string;
   external?: boolean;
 };
+
+type Study = {
+  id: string;
+  thread: string;
+  title: string;
+  question: string;
+  tests: string;
+  finding: string;
+  prereg: boolean;
+  repo: string;
+};
+
+const studies = studiesData as Study[];
+const GH = 'https://github.com/rohanbalixz/';
+
+const studyWork = (thread: string): WorkItem[] =>
+  studies
+    .filter((s) => s.thread === thread)
+    .map((s) => ({
+      title: s.title,
+      meta: s.prereg ? 'Pre-registered study, November 2026' : 'Short study, November 2026',
+      href: `#study-${s.id}`,
+    }));
 
 type Thread = {
   n: string;
@@ -33,7 +57,7 @@ const threads: Thread[] = [
       'When one architecture beats another, is it the architecture, or the way the comparison was set up?',
     body: 'Many reported gains come from protocols that change alongside the model being tested. Channel count, input window, sampling, and forecast horizon often move together, so a comparison can end up measuring the protocol as much as the model.',
     finding:
-      'In multi-horizon urban-growth prediction, losing one input epoch, not the longer horizon, explains 94% of the CNN’s decline from the 5-year to the 10-year horizon, and with channels matched the CNN leads the ConvLSTM at every horizon.',
+      'In multi-horizon urban-growth prediction, losing one input epoch, not the longer horizon, explains 94% of the CNN’s decline from the 5-year to the 10-year horizon, and with channels matched the CNN leads the ConvLSTM at every horizon. Later checks on published models found the same problem elsewhere: on a random split, kNN on raw latitude and longitude beats every location encoder read out linearly, so the split mostly measures lookup, and AI weather ensembles that beat physics-based forecasts on most scores run too cold over dry soils they never see.',
     open: [
       'Which apparent architectural advantages in Earth-observation benchmarks are protocol artifacts?',
       'How should a comparison be designed so the architecture is the only thing that varies?',
@@ -55,6 +79,7 @@ const threads: Thread[] = [
         meta: 'Data, protocol, results and limitations',
         href: '/research/channel-count-confound',
       },
+      ...studyWork('01'),
     ],
   },
   {
@@ -64,7 +89,7 @@ const threads: Thread[] = [
       'When a model trained in one region fails in another, can the data tell us why?',
     body: 'The usual explanation points at a covariate: rougher terrain, denser settlement. That explanation is only recoverable for target conditions the source data actually covers. When coverage is thin, a covariate model can fit the source well and still say nothing reliable about the target.',
     finding:
-      'Across 44 cities in four world regions, only 5.8% of Andes tiles fall inside the source covariate support, against 77% of held-out US tiles, and a confident, well-fit explanation predicts the wrong sign of the transfer gap for all three degrading architectures.',
+      'Across 44 cities in four world regions, only 5.8% of Andes tiles fall inside the source covariate support, against 77% of held-out US tiles, and a confident, well-fit explanation predicts the wrong sign of the transfer gap for all three degrading architectures. Foundation-model embeddings do not remove the problem: in AlphaEarth space every Corn Belt state is separable from every other, and overlap predicts the loss of transfer skill no better than the distance between states does.',
     open: [
       'When can the cause of a transfer failure be recovered from source data alone?',
       'What should a cross-region explanation report, beyond the covariates it credits?',
@@ -80,6 +105,7 @@ const threads: Thread[] = [
         meta: 'Ongoing; code and results are public',
         href: '#ongoing',
       },
+      ...studyWork('02'),
     ],
   },
   {
@@ -89,7 +115,7 @@ const threads: Thread[] = [
       'Once the data shifts, does a model’s stated confidence still track its real error?',
     body: 'Ranking errors well and sizing them correctly are different properties. A score good enough to decide which predictions to check by hand is not necessarily good enough to promise coverage, and treating one as the other is where uncertainty claims break in deployment.',
     finding:
-      'Over 8.69M pixels, MC Dropout uncertainty ranks errors reliably (r = 0.983) but understates their size by 1.4 to 1.9 times.',
+      'Over 8.69M pixels, MC Dropout uncertainty ranks errors reliably (r = 0.983) but understates their size by 1.4 to 1.9 times. Without overlap it gets worse: prediction-powered intervals carried to a country with no labels cover the truth about 4% of the time at a nominal 90%, and MetaFlux’s ensemble spread does not notice when its inputs leave the support of its training towers.',
     open: [
       'When does dropout-based uncertainty ranking survive temporal and geographic shift?',
       'Can post-hoc or conformal calibration close the magnitude gap for spatiotemporal models?',
@@ -105,6 +131,7 @@ const threads: Thread[] = [
         meta: 'The calibration figure and decile analysis',
         href: '/research/channel-count-confound#results',
       },
+      ...studyWork('03'),
     ],
   },
 ];
@@ -133,7 +160,10 @@ function WorkLink({ w }: { w: WorkItem }) {
       ) : (
         <Link href={w.href}>{w.title}</Link>
       )}
-      <span className="text-muted">. {w.meta}</span>
+      <span className="text-muted">
+        {w.title.endsWith('?') ? ' ' : '. '}
+        {w.meta}
+      </span>
     </>
   );
 }
@@ -149,7 +179,10 @@ export default function ResearchPage() {
           uncertainty can be trusted in places and periods it was not trained
           on. My work runs along three threads. Each one below states the
           question, what I have found so far, what is still open, and the work
-          behind it.
+          behind it. After the threads come the ongoing{' '}
+          <a href="#ongoing">cross-region study</a> and{' '}
+          <a href="#studies">eight short studies</a> that put the same
+          questions to models and products built by others.
         </p>
         <p>
           The papers themselves, with abstracts and BibTeX, are on{' '}
@@ -218,6 +251,38 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      <section id="studies" aria-labelledby="studies-h" className="mb-10 scroll-mt-8">
+        <h2 id="studies-h" className="section-title">
+          Short studies (November 2026)
+        </h2>
+        <p className="leading-relaxed mb-6">
+          Each of these tests one claim about a published Earth-observation
+          model, product or benchmark. Seven are pre-registered: the
+          hypotheses, measures and decision rules were committed before any
+          result existed, and the predictions that failed are reported next to
+          the ones that held. None is peer-reviewed yet. The plans, code and
+          result files are public.
+        </p>
+        <ol className="space-y-6">
+          {studies.map((s) => (
+            <li key={s.id} id={`study-${s.id}`} className="scroll-mt-8">
+              <h3 className="font-bold leading-snug">{s.title}</h3>
+              <p className="text-[15px] text-muted mt-0.5">
+                {s.tests} · {s.prereg ? 'pre-registered' : 'measurement study'}
+              </p>
+              <p className="leading-relaxed mt-1.5 text-pretty">
+                <em>{s.question}</em> {s.finding}
+              </p>
+              <p className="mt-1">
+                <a href={GH + s.repo} target="_blank" rel="noopener noreferrer">
+                  Code and results
+                </a>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section aria-labelledby="how-h">
         <h2 id="how-h" className="section-title">
           How I work
@@ -227,7 +292,9 @@ export default function ResearchPage() {
           controls are channel-matched, the statistics are checked per tile,
           and the results that matter come with confidence intervals. Every
           claim ships with the script that produces it and the result files
-          that redraw the figures, under an open license. The data are real
+          that redraw the figures, under an open license. In the seven
+          pre-registered studies the plan is committed before any result
+          exists. The data are real
           Earth-observation products. The limitations sit next to the results,
           ranking is kept separate from magnitude, and I try not to claim more
           than the evidence supports. See also <Link href="/code">code &amp; data</Link>{' '}

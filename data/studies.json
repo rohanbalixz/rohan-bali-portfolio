@@ -1,0 +1,82 @@
+[
+  {
+    "id": "land-blind",
+    "thread": "01",
+    "title": "AI weather ensembles miss the soil moisture they never see",
+    "question": "Can the errors of AI weather ensembles be predicted from the land state they are not given?",
+    "tests": "GenCast and WeatherNext 2 (FGN), against the IFS ensemble",
+    "finding": "Yes. Over water-limited land in the warm season, a root zone one standard deviation drier than normal makes afternoon 2 m temperature forecasts at lead days 3–10 too cold by 0.19 K for FGN and 0.21 K for GenCast. The IFS ensemble, which carries a land-surface model, shows no such bias. All four registered tests are supported (Holm-adjusted p < 0.001), the effect vanishes when soil moisture from the wrong year is used, and 92% of it survives a control for circulation error.",
+    "prereg": true,
+    "repo": "land-blind"
+  },
+  {
+    "id": "location-encoders-spatial-cv",
+    "thread": "01",
+    "title": "Spatial-block evaluation of frozen location encoders",
+    "question": "Does a location encoder’s advantage survive when whole regions are held out?",
+    "tests": "TTE (Tessellating the Earth) against SatCLIP ViT16-L40",
+    "finding": "Under TTE’s own linear probe its lead grows rather than shrinks, the opposite of the registered prediction: on Elevation from +0.168 R² on a random split to +0.217 with 1000 km blocks. Most of the lead comes from the readout. Read out by kNN, the two encoders tie on random splits, where kNN on raw latitude and longitude beats every encoder read out linearly, so the random split mostly measures lookup.",
+    "prereg": true,
+    "repo": "location-encoders-spatial-cv"
+  },
+  {
+    "id": "tessera-benchmark-coverage",
+    "thread": "01",
+    "title": "How far the benchmark evidence for TESSERA reaches",
+    "question": "How much land in under-represented regions has no benchmark score that speaks for it?",
+    "tests": "TESSERA embeddings and the regional benchmarks in its v2 evaluation",
+    "finding": "A third of Himachal Pradesh (33.2%, 95% CI 25.8–40.6%) lies outside the support of the regional benchmarks, as does about a fifth of the Indo-Gangetic plain (22.8%) and of the Central Andes highlands (19.1%). Lagos is covered (1.9%), and a held-out control inside a benchmark footprint comes back at 1.0%. Outside support means unevaluated, not wrong.",
+    "prereg": true,
+    "repo": "tessera-benchmark-coverage"
+  },
+  {
+    "id": "alphaearth-overlap",
+    "thread": "02",
+    "title": "Overlap and cross-region transfer of satellite crop-yield models",
+    "question": "Can the failure of a crop-yield model to transfer between states be anticipated without any yields from the target?",
+    "tests": "AlphaEarth Foundations embeddings, 12 U.S. Corn Belt states, 6,325 county-years",
+    "finding": "In AlphaEarth space every state is an island: a domain classifier separates 130 of 132 state pairs with AUC ≥ 0.99. The median cross-state transfer R² is −0.02, against 0.74 in-state. Overlap measured without target yields predicts the loss of ranking skill (ρ = −0.27, QAP p = 0.0045), but the distance between states predicts it at least as well. An exploratory follow-up points to irrigation, a failure overlap cannot see.",
+    "prereg": true,
+    "repo": "alphaearth-overlap"
+  },
+  {
+    "id": "geospot-urban-transfer",
+    "thread": "02",
+    "title": "How much of cross-region transfer can a dataset distance predict?",
+    "question": "How much of a transfer matrix could any distance between regions predict, and how much of that does GeoSpOT capture?",
+    "tests": "GeoSpOT optimal-transport distances, built-up mapping across 8 and 20 world regions",
+    "finding": "Only 29–37% of the variance in the relative drop is symmetric, so much of a transfer matrix is out of reach of any distance. Across 20 regions GeoSpOT tracks which pairs transfer well (ρ = −0.27, QAP p = 0.0006), 38% of the achievable ceiling. For choosing a source, the source’s overall quality matters more: the source that transfers best to the other regions recovers 91% of the oracle’s gain, against 50% for GeoSpOT’s nearest source.",
+    "prereg": true,
+    "repo": "geospot-urban-transfer"
+  },
+  {
+    "id": "gis-agent-traps",
+    "thread": "02",
+    "title": "Does a GIS agent check its conclusions, or only its operations?",
+    "question": "When every operation runs correctly and the conclusion is still wrong, does the agent notice?",
+    "tests": "GIS Copilot 1.4 with a local gpt-oss:20b model, 18 runs",
+    "finding": "It caught a projection error in 2 of 3 runs, but a hidden confounder and a target with no covariate overlap in none of 3 each, with no false alarms on the clean versions. All three registered predictions held. One configuration and a small synthetic test, so a map of which errors self-verification misses, not a grade for the tool.",
+    "prereg": true,
+    "repo": "gis-agent-traps"
+  },
+  {
+    "id": "flux-upscaling-positivity",
+    "thread": "03",
+    "title": "Where MetaFlux extrapolates, and whether its uncertainty notices",
+    "question": "Where do global carbon-flux maps leave the support of the towers they are learned from?",
+    "tests": "MetaFlux GPP upscaled from 206 eddy-covariance towers",
+    "finding": "9.0% of vegetated land-months (95% CI 4.9–18.0%) fall outside the towers’ support, carrying 13.1% of the GPP, most of it tropical. 63% of that extrapolation is invisible to a one-variable range check, and the ensemble spread does not notice: controlling for GPP, its correlation with distance to support is −0.01. Ten well-placed towers would bring 39% of the out-of-support GPP back inside; ten random ones, 8%.",
+    "prereg": true,
+    "repo": "flux-upscaling-positivity"
+  },
+  {
+    "id": "zero-overlap-ppi",
+    "thread": "03",
+    "title": "Prediction-powered inference when overlap is exactly zero",
+    "question": "What can crop labels from other countries tell you about a country that has none?",
+    "tests": "Prediction-powered inference and its transported variants, on the CropGlobe benchmark",
+    "finding": "Very little. A correction learned in labelled countries and carried to an unlabelled one gives 90% intervals that cover the truth about 4% of the time, and more labels make it worse. Across countries, feature-space overlap is zero, so reweighting cannot help and an honest bound is the whole interval [0, 1]. A random sample of 100 labels inside the target restores about 90% coverage at roughly ±0.05.",
+    "prereg": false,
+    "repo": "zero-overlap-ppi"
+  }
+]

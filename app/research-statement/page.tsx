@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { asset, geoaiPaperUrl } from '@/lib/site';
+import socialLinks from '@/data/social_links.json';
 import { Linkify } from '@/lib/people';
 
 export const metadata: Metadata = {
   title: 'Research statement',
   description:
-    'When can a model of the Earth be trusted where it was not trained? Three sole-authored studies on benchmark confounds, the identifiability of cross-region explanations, and what cross-region transfer depends on, and a PhD agenda that turns them into checks a model passes before it is used somewhere new.',
+    'When can a model of the Earth be trusted where it was not trained? Three sole-authored studies on benchmark confounds, the identifiability of cross-region explanations, and what cross-region transfer depends on, eight shorter checks on published models, and a research agenda that turns them into checks a model passes before it is used somewhere new.',
 };
 
 const REPO_MH = 'https://github.com/rohanbalixz/Multi-Horizon-Urban-Growth-Prediction';
 const REPO_TGIS =
   'https://github.com/rohanbalixz/Confident-but-Unidentifiable-Positivity-Limits-on-Cross-Region-Attribution-in-Geospatial-Models';
 const REPO_XR = 'https://github.com/rohanbalixz/Cross-Region-Source-Invariance-in-Earth-Observation';
+const GH = 'https://github.com/rohanbalixz/';
 
 const studies = [
   {
@@ -69,6 +71,15 @@ const work = [
       { label: 'Code', href: REPO_XR, external: true },
     ],
   },
+  {
+    title: 'Eight short studies of published Earth-observation models, products and benchmarks',
+    venue: 'November 2026',
+    status: 'Seven pre-registered; not yet peer-reviewed',
+    links: [
+      { label: 'Summaries', href: '/research#studies' },
+      { label: 'Code', href: socialLinks.github, external: true },
+    ],
+  },
 ];
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -90,7 +101,7 @@ export default function ResearchStatementPage() {
       <div>
         <header className="mb-8">
           <h1 className="text-[32px] leading-tight mb-1">Research statement</h1>
-          <p className="text-muted">Rohan Bali, November 2026</p>
+          <p className="text-muted">Rohan Bali, December 2026</p>
         </header>
 
         <article className="prose-research max-w-prose">
@@ -104,7 +115,8 @@ export default function ResearchStatementPage() {
             Earth-observation models under geographic shift.
           </p>
           <p>
-            Across three sole-authored studies I have found the same pattern:
+            Across three sole-authored studies, and eight shorter checks on
+            published models since, I have found the same pattern:
             the evidence the field uses to trust these models often does not
             measure what it claims to. A comparison credits the architecture for
             what the input pipeline did. An explanation fits the source region
@@ -147,13 +159,13 @@ export default function ResearchStatementPage() {
           </div>
           <div className="border border-rule bg-paper p-4 mt-3 sm:mt-0">
             <p className="text-sm font-bold mb-1">
-              PhD agenda: evidence checks before deployment
+              Agenda: evidence checks before deployment
             </p>
             <p className="text-sm text-muted leading-snug">
-              Years 1–2: diagnostics for input design, source–target overlap and
-              the size of uncertainty. Years 3–5: maps of where predictions and
-              explanations can be trusted, in regions underrepresented in
-              training data.
+              Near term: diagnostics for input design, source–target overlap
+              and the size of uncertainty. Longer term: maps of where
+              predictions and explanations can be trusted, in regions
+              underrepresented in training data.
             </p>
           </div>
           <figcaption id="program-caption" className="mt-2 text-sm text-muted">
@@ -307,6 +319,42 @@ export default function ResearchStatementPage() {
             are public.
           </p>
 
+          <StudyHeading
+            id="checks"
+            title="Since then: the same questions, asked of other models"
+            meta="Eight short studies, seven pre-registered · code and results public · not yet peer-reviewed"
+          />
+          <p>
+            In November 2026 I began putting these questions to models and
+            products built by others, as short studies whose hypotheses,
+            measures and decision rules are, in all but one, committed before
+            any result exists. Three of them bear directly on the agenda
+            below. In AlphaEarth embeddings, every U.S. Corn Belt state is
+            separable from every other (AUC&nbsp;≥&nbsp;0.99 for 130 of 132
+            pairs), and overlap predicts the loss of transfer skill no better
+            than the distance between states does. Prediction-powered
+            intervals carried to a country with no labels cover the truth about
+            4% of the time at a nominal 90%, and adding labels elsewhere makes
+            them worse, while 100 labels inside the target restore about 90%
+            coverage. And MetaFlux’s ensemble spread does not notice when 9% of
+            vegetated land-months fall outside the support of its 206 training
+            towers.
+          </p>
+          <p>
+            Not every prediction held. I expected a location encoder’s lead
+            over SatCLIP to shrink when whole regions were held out, and under
+            the encoder’s own linear probe it grew. Those results are reported
+            next to the ones that held. Summaries of all eight are on the{' '}
+            <Link href="/research#studies" className="link-inline">
+              research page
+            </Link>
+            , and each{' '}
+            <a href={GH} {...ext}>
+              repository
+            </a>{' '}
+            carries its code and result files.
+          </p>
+
           <h2 id="agenda" className="section-title mt-10">
             Research agenda
           </h2>
@@ -317,30 +365,36 @@ export default function ResearchStatementPage() {
             rarely report how much of the target the source data covers, and
             uncertainty is judged by how well it ranks errors rather than
             whether it sizes them. I propose to build those checks into how
-            Earth-observation models are evaluated and used, in two phases.
+            Earth-observation models are evaluated and used, in two stages.
           </p>
           <p>
-            <strong className="font-medium">Years 1–2: diagnostics.</strong> I
+            <strong className="font-medium">Near term: diagnostics.</strong> I
             intend to turn the channel-matched audit and the positivity
             diagnostic into general tools: evaluation protocols that control
             input design, report source–target overlap and keep sealed temporal
             holdouts. Two questions sit inside this. First, do pretrained
             geospatial foundation models widen the source support, or only move
-            the gap into an embedding space that nobody checks? Second, can
+            the gap into an embedding space that nobody checks? The AlphaEarth
+            study points to the second. Second, can
             conformal or post-hoc calibration correct the size of uncertainty
             under geographic shift, not only its ranking, when MC Dropout
-            currently understates error by up to 1.9 times?
+            currently understates error by up to 1.9 times? Where there is no
+            overlap at all, the prediction-powered inference study suggests
+            that reweighting cannot, and that a small random sample of labels
+            inside the target can.
           </p>
           <p>
-            <strong className="font-medium">Years 3–5: deployment.</strong> I
+            <strong className="font-medium">Longer term: deployment.</strong> I
             propose to test these tools on flood mapping, land cover and urban
             growth in regions underrepresented in training data, and to produce
             maps that mark where a model’s predictions and explanations can
             be trusted and where they cannot. The same diagnostic can also say
             where new labels would help most: target areas that fall outside
             the source support are where a small labeling effort would make an
-            explanation identifiable. That turns an audit into a plan for
-            collecting data.
+            explanation identifiable. In the MetaFlux audit, ten well-placed
+            towers would bring 39% of the out-of-support GPP back inside the
+            support, against 8% for ten placed at random. That turns an audit
+            into a plan for collecting data.
           </p>
 
           <h2 className="section-title mt-10">
@@ -350,14 +404,12 @@ export default function ResearchStatementPage() {
             I have taken each of these studies from question to public code on
             my own: building the data pipelines, designing the controls,
             deriving the bounds and writing the papers. Each one comes with its
-            code and the result files behind its numbers. I want to keep
-            doing this inside a group, where the work is tested by people who
-            see the problem from other sides, whether GIScience, statistics or
-            Earth-system science.
-          </p>
-          <p>
-            I am applying to PhD programs starting in Fall 2027, in geography
-            and GIScience, Earth-system science and computer science.
+            code and the result files behind its numbers, and seven of the
+            newer studies also carry a plan committed before any result
+            existed.
+            The work gets better when it is tested by people who see the
+            problem from other sides, whether GIScience, statistics or
+            Earth-system science, and I am always glad to hear from them.
           </p>
         </article>
 
