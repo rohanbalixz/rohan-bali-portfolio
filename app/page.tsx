@@ -237,8 +237,9 @@ export default function Home() {
           Contact
         </h2>
         <p className="leading-relaxed">
-          If you work on evaluation, generalization, uncertainty, or machine
-          learning for Earth observation, I would be glad to hear from you,
+          If you work on evaluation, generalization, uncertainty, computer
+          vision, or machine learning for Earth observation, I would be glad
+          to hear from you,
           whether about a paper, the code or a possible collaboration:{' '}
           <a href={`mailto:${siteMeta.email}`}>{siteMeta.email}</a>.
         </p>

@@ -19,7 +19,8 @@ export default function ContactPage() {
           <p className="leading-relaxed">
             Email is the best way to reach me. I would be glad to hear from
             anyone working on evaluation under distribution shift, uncertainty,
-            or machine learning for Earth observation, whether about a paper,
+            computer vision, or machine learning for Earth observation, whether
+            about a paper,
             the code or a possible collaboration.
           </p>
         </header>
